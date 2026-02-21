@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Day ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-pink: #ff54a2;
+            --dark-bg: #0f172a;
+            --shadow-pink: #d43d84;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--dark-bg);
+            font-family: 'Poppins', 'Cairo', sans-serif;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        .question-container {
+            text-align: center;
+            background: white;
+            padding: 2rem;
+            border-radius: 2rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            width: 85%;
+            max-width: 400px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .gif-container {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .gif-container img {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 1rem;
+            object-fit: contain;
+        }
+
+        .question {
+            font-size: 1.6rem;
+            color: #1e293b;
+            margin: 1rem 0 2rem;
+            min-height: 3.5rem;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            min-height: 60px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            color: white;
+            font-family: inherit;
+        }
+
+        #yes-btn {
+            background-color: var(--primary-pink);
+            box-shadow: 0 5px var(--shadow-pink);
+        }
+
+        #no-btn {
+            background-color: #64748b;
+            box-shadow: 0 5px #475569;
+            position: absolute; 
+        }
+
+        .btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px var(--shadow-pink);
+        }
+
+        .success-text {
+            color: var(--primary-pink);
+            font-size: 1.8rem;
+            direction: rtl;
+            animation: bounce 0.5s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+
+        .heart-particle {
+            position: fixed;
+            top: -20px;
+            font-size: 20px;
+            user-select: none;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(105vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="question-container" id="main-card">
+        <div class="gif-container">
+            <img id="main-img" src="download.jpg" alt="Bears Love">
+        </div>
+
+        <h1 class="question" id="text-prompt">Do you love me?</h1>
+
+        <div class="button-container" id="buttons">
+            <button class="btn" id="yes-btn" onclick="handleYes()">Yes</button>
+            <button class="btn" id="no-btn" onmouseover="moveButton()" onclick="moveButton()">No</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('no-btn');
+        const mainImg = document.getElementById('main-img');
+        const textPrompt = document.getElementById('text-prompt');
+        const buttonContainer = document.getElementById('buttons');
+
+        const gifs = {
+            sad: [
+                "https://media.tenor.com/o3V1yv30IuAAAAAC/milk-and-mocha-sad.gif",
+                "https://media.tenor.com/N5g0-z2cR_wAAAAi/peach-goma-sad.gif",
+                "https://media.tenor.com/eQz03nN9r00AAAAi/tkthao219-bubududu.gif"
+            ],
+            happy: "crystalgpt-i-love-you-1954.gif"
+        };
+
+        const noMessages = [
+            "Are you sure?", 
+            "Really sure?", 
+            "Think again!", 
+            "Don't be shy", 
+            "You might regret this!", 
+            "Please reconsider!",
+            "Just say yes! 😉"
+        ];
+
+        let noCount = 0;
+        let currentImageIndex = 0; // مؤشر لتتبع الصور عند الضغط على Yes
+
+        function moveButton() {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+
+            // هنا زر No يغير النص فقط ولا يغير الصورة
+            if (noCount < noMessages.length) {
+                textPrompt.textContent = noMessages[noCount];
+                noCount++;
+            }
+        }
+
+        function handleYes() {
+            // إذا كان هناك صور حزينة لم تعرض بعد، اعرضها أولاً عند كل ضغطة Yes
+            if (currentImageIndex < gifs.sad.length) {
+                mainImg.src = gifs.sad[currentImageIndex];
+                currentImageIndex++;
+                textPrompt.textContent = "Wait, are you sure? Click again! 😉";
+            } else {
+                // عند انتهاء الصور أو الضغط النهائي، اظهر الصورة السعيدة والاحتفال
+                mainImg.src = gifs.happy; 
+                textPrompt.innerHTML = "أنا أحبك جداً! ❤️";
+                textPrompt.classList.add('success-text');
+                
+                buttonContainer.style.display = 'none';
+                createHearts();
+            }
+        }
+
+        function createHearts() {
+            for(let i=0; i<50; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart-particle';
+                    heart.innerHTML = '❤️';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                    heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 5000);
+                }, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>
